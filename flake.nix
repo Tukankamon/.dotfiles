@@ -13,15 +13,6 @@
       inputs.nixpkgs.follows = "nixpkgs"; # Check if the versions are the same
     };
 
-    # Check to see if this is in nixpkgs
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      # IMPORTANT: we're using "libgbm" and is only available in unstable so ensure
-      # to have it up-to-date or simply don't specify the nixpkgs input
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-
     # Government stuff
     autofirma-nix = {
       url = "github:nix-community/autofirma-nix";

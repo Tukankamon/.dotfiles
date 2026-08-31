@@ -6,8 +6,8 @@
         domain = "codeberg.org";
         owner = "Tukankamon";
         repo = "snow";
-        rev = "222cd6bb84";
-        sha256 = "sha256-4nGBqNLw7m29Lkh+I+KzYtL2993TCJGLJtUgzq+28pQ=";
+        rev = "0b8e66f9fc";
+        sha256 = "sha256-gNF+jQYCSxe8D3yjruizfR/x63WqNNP4h3Og43VI/84=";
       };
       buildInputs = [(pkgs.haskellPackages.ghcWithPackages (hs: []))];
       # Add this line to buildPhase to change config file

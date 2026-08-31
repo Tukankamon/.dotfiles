@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  recImport,
   ...
 }:
 #There is also a home manager for this to manage them
@@ -20,7 +19,11 @@
     };
   };
 
-  imports = recImport ./.;
+  imports = [ # Cant use recImport here
+    ./gnome.nix
+    ./niri.nix
+    ./hyprland.nix
+  ];
 
   config = {
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
