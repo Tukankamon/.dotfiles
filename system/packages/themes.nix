@@ -56,5 +56,15 @@ in {
     libsForQt5.qtstyleplugin-kvantum
     kdePackages.qtstyleplugin-kvantum
     nordic
+
+    # Idk if latex should go here or in another file #TODO
+    pandoc
+    (texliveBasic.withPackages (
+      ps:
+        with ps; [
+          scheme-basic
+          texlivePackages.beamerthemenord
+        ]
+    ))
   ];
 }

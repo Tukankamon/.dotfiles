@@ -1,6 +1,6 @@
 # My nixos dotfiles
 
-It includes a laptop, pc and server configuration. Only difference is laptop doesn't have steam, discord etc and ofcourse the server does not have a GUI
+It includes a laptop, pc and server configuration. Only difference is laptop doesn't have steam, discord etc and of course the server does not have a GUI
 
 Currently niri is enabled but can be changed for gnome or hyprland (not customized)
 
@@ -53,3 +53,4 @@ There is an explanation for this in pc/configuration.nix or laptop/configuration
 Some dots (notably neovim) are configured directly with symlinks using [dotter](https://github.com/SuperCuber/dotter) in the [home](./home) folder alongiside what remains of the home manager config
 
 To deploy these you need to install dotter (comes in the system configuration) and run dotter deploy from the home folder
+

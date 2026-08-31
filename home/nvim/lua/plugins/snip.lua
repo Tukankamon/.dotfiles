@@ -57,7 +57,13 @@ return {
         ```<>
         <>
         ```
-        <>
+      ]],
+      { i(1), i(2) }
+      )),
+
+      s({trig="lnk", snippetType="autosnippet"},
+      fmt([[
+        [<>](<>)<>
       ]],
       { i(1), i(2), i(3) }
       )),

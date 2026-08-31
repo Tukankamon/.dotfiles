@@ -12,7 +12,8 @@ return {
         'nix',
         'go',
         'markdown',
-        'markdown_inline'
+        'markdown_inline',
+        'latex',
       }):wait(100000);
 
     -- treesitter parsers (dont really know how this works)

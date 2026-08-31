@@ -78,7 +78,7 @@
       else unstablePkgs;
 
     nixpkgsFor = machine:
-      if machine.branch == "stabke"
+      if machine.branch == "stable"
       then nixpkgs-stable
       else nixpkgs;
   in {
@@ -88,11 +88,19 @@
 
     nixosConfigurations =
       builtins.mapAttrs (
-        _: machine:
+        _: machine: let
+          pkgs = pkgsFor machine;
+
+          # Recursive file import from a given path / folder
+          # From a random guy on discord, recursive imports
+          recImport = path:
+            pkgs.lib.filesystem.listFilesRecursive path
+            |> pkgs.lib.filter (file: pkgs.lib.hasSuffix ".nix" (toString file));
+        in
           (nixpkgsFor machine).lib.nixosSystem {
             # Special Args allows you to import inputs and system inside every module
             specialArgs = {
-              inherit inputs system stablePkgs unstablePkgs;
+              inherit inputs system stablePkgs unstablePkgs recImport;
             };
             modules = [machine.nixosConfig] ++ machine.extraNixosModules;
           }

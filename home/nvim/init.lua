@@ -24,6 +24,9 @@ vim.keymap.set("n", "<leader>m", ":make<cr>")
 -- Command to replace the word you are on in the whole file
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
+-- Enable spellcheck
+vim.keymap.set("n", "<F2>", ":set spell! spelllang=en_us")
+
 -- Pop a terminal on the bottom of the screen
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 vim.keymap.set("n", "<leader>st", function()

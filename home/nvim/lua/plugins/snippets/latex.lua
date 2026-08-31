@@ -20,6 +20,7 @@ return {
   s({trig="QQ", snippetType="autosnippet"}, t('\\mathbb{Q}')),
 
   s({trig="qed", snippetType="autosnippet"}, t('\\blacksquare')),
+  s({trig="ooo", snippetType="autosnippet"}, t('\\infty')),
 
   s({trig="lim", snippetType="autosnippet"}, t('\\lim_{n \\to \\infty}')),
 
@@ -79,12 +80,12 @@ return {
   { f( function(_, snip) return snip.captures[1] end ), i(1)}
   )),
 
-  s({trig="([%a])hat", snippetType="autosnippet", regTrig=true},
-  fmt([[
-    \hat{<>}<>
-  ]],
-  { f( function(_, snip) return snip.captures[1] end ), i(1)}
-  )),
+  --s({trig="([%a])hat", snippetType="autosnippet", regTrig=true},
+  --fmt([[
+    --\hat{<>}<>
+  --]],
+  --{ f( function(_, snip) return snip.captures[1] end ), i(1)}
+  --)),
 
   -- The other one is higher priority: xbar > bar
   s({trig="bar", snippetType="autosnippet", regTrig=true, priority=998},

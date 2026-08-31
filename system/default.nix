@@ -1,23 +1,18 @@
-{pkgs, ...}: {
-  imports = [
-    ./sysPackages.nix
-
-    ./modules/desktop
-    ./modules/ollama
-    ./modules/boot.nix
-    ./modules/autofirma.nix
-    ./modules/gaming.nix
-    ./modules/amd.nix
-    ./modules/music.nix
-    ./modules/specialisation.nix
-    ./modules/users.nix
-    ./modules/gammastep.nix
-    ./modules/zathura.nix
-  ];
+{
+  pkgs,
+  recImport,
+  ...
+}: {
+  imports =
+    [
+      ./sysPackages.nix
+    ]
+    ++ recImport ./modules;
 
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
+    "pipe-operators"
   ];
 
   modules = {
