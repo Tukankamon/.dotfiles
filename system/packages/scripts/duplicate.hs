@@ -1,7 +1,8 @@
 -- Not fully functional, some packages dont follow the normal naming convention and arent considered
 import System.Environment
-import Data.Char (isDigit)
+import Text.Read (readMaybe)
 import Data.List (isInfixOf , isSuffixOf)
+import Data.Char (isDigit)
 import qualified Data.Set as S
 
 type Name = String
@@ -78,7 +79,7 @@ getDupes depth pkgs = case maybeFindMin pkgs of
   where
    byName = S.filter (\p -> fst p == fst x) pkgs
    rest   = pkgs S.\\ byName
-   byNameValid = S.filter (isValidVersion) byName -- Filtered separate to avoid errors
+   byNameValid = S.filter isValidVersion byName -- Filtered separate to avoid errors
 
 -- Very similar to printPkg, could be joined
 printDupe :: Pkgs -> IO ()
@@ -107,12 +108,15 @@ printHelp = do
 
 handleArgs :: [String] -> String -> IO()
 handleArgs args input = case args of
- [] -> run 2
- ["help"] -> printHelp
- [n]
-  | all isDigit n && not (null n) -> run (read n :: Int)
- xs -> putStrLn $ "Unknown or too many args: " ++ show xs
- where run x = printDupes $ getDupes x $ parse $ clean input
+  [] ->  run 2
+  ["help"] -> printHelp
+  [x] -> case readMaybe x :: Maybe Int of
+    Just n -> run n
+    Nothing -> putStrLn $ "Cannot read number: " ++ x
+  _ -> do
+    putStrLn $ "Unknown too many args: " ++ show args
+    printHelp
+  where run x = printDupes $ getDupes x $ parse $ clean input
 
 main :: IO()
 main = do

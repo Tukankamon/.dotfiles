@@ -19,6 +19,7 @@
     # Script takes a list from the nix store and returns which ones are duplicated
     # For example the alias "nxls" in the fish config
     # There is a writeHaskell function but I cant get it to work
+    # For some reason this isnt updating according to the .hs file, this version is broken but the code is fine
     (writeShellApplication {
       name = "duplicate";
       runtimeInputs = [pkgs.ghc];
