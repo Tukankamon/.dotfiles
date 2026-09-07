@@ -22,15 +22,15 @@ echo "Origin: $file"
 
 # \n doesnt seem to work as delimiter
 mode=$(echo "movies
-  shows
-  anime" | fzf -i)
+shows
+anime" | fzf -i)
 [[ -z "$mode" ]] && exit 1
 echo "Mode selected: $mode"
 
 echo ""
-echo "Input the target: "
+echo "Input the destination name (no need for quotes): "
 read -r destName
-destination="$HOME/media/$mode/$destName"
+destination="$HOME/media/$mode/\"$destName\""
 echo "Destination: $destination"
 echo ""
 echo "Type 'Y' (capital) to confirm"
