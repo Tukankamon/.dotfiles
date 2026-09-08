@@ -85,10 +85,8 @@
           # Recursive file import from a given path / folder
           # From a random guy on discord, recursive imports
           recImport = path:
-            pkgs.lib.filesystem.listFilesRecursive path
-            |> pkgs.lib.filter (file:
-                pkgs.lib.hasSuffix ".nix" (toString file)
-            );
+            pkgs.lib.filter (file: pkgs.lib.hasSuffix ".nix" (toString file))
+              (pkgs.lib.filesystem.listFilesRecursive path);
         in
           (nixpkgsFor machine).lib.nixosSystem {
             # Special Args allows you to import inputs and system inside every module
