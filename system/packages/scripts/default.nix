@@ -3,7 +3,6 @@
 #If the command is too long you can just execute a bash script from the "text" section
 {
   environment.systemPackages = with pkgs; [
-    (writeShellScriptBin "eduroam" (builtins.readFile ./eduroam.sh))
     (writeShellScriptBin "inspect" (builtins.readFile ./inspect.sh))
     (writeShellScriptBin "bandwidth" (builtins.readFile ./bandwidth.sh))
 

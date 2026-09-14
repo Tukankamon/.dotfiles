@@ -51,7 +51,7 @@
       CPU_MIN_PERF_ON_BAT = 0;
       CPU_MAX_PERF_ON_BAT = 20;
 
-      # Should fix eduroam issues
+      # Should fix eduroam issues (it doesnt)
       WIFI_PWR_ON_AC = "off";
       WIFI_PWR_ON_BAT = "off";
     };

@@ -140,8 +140,4 @@
   #environment.sessionVariables.DEFAULT_BROWSER = "${pkgs.librewolf}/bin/librewolf"; #Doesnt worK and sometimes messes if the main package is from stable
 
   programs.obs-studio.enableVirtualCamera = true;
-
-  environment.sessionVariables = {
-    SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = 0; # for fullscreen videogames
-  };
 }

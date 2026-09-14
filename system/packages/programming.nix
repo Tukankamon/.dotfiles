@@ -21,7 +21,7 @@
 
     python3
     pyright
-    (python313.withPackages (pypkgs:
+    (python314.withPackages (pypkgs:
       with pypkgs; [
         matplotlib
         numpy

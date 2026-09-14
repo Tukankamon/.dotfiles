@@ -44,5 +44,9 @@
       # Fps overlay (add mangohud %command% to steam launch options in the game)
       pkgs.xonotic # FOSS quake-like game
     ];
+
+    environment.sessionVariables = {
+      SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = 0; # for fullscreen videogames
+    };
   };
 }
