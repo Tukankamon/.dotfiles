@@ -30,6 +30,7 @@
     deadnix #Scan for unused nix code   (https://github.com/astro/deadnix)
     #stablePkgs.kdePackages.kdenlive
     audacity
+    libreoffice
     #inputs.zen-browser.packages."x86_64-linux".default
   ];
 
@@ -57,7 +58,7 @@
     users.aved = import ./home.nix;
   };
 
-  networking.hostName = "yamask"; # Define your hostname.
+ networking.hostName = "yamask"; # Define your hostname.
 
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).

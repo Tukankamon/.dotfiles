@@ -65,7 +65,6 @@
     tor-browser
     brave
     librewolf
-    #libreoffice
     pavucontrol #Audio control
     vscodium
     #protonvpn-gui
@@ -83,6 +82,7 @@
     qdirstat # See how much storage space each folder uses, GUI
     #thunderbird # Email
     #rpi-imager
+    jellyfin-desktop # mkv (used in animation) doesnt work well in the WEB client
   ];
 in {
   imports = [./packages];

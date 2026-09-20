@@ -69,6 +69,7 @@
     ],
     "modules-right": [
       "pulseaudio",
+      "pulseaudio/slider",
       "cpu",
       "memory",
       "temperature",
@@ -80,7 +81,7 @@
       "format-disconnected": " ",
       "format-ethernet": " ",
       "format-wifi": " ",
-      "on-click": "kitty nmtui",
+      "on-click": "$TERM nmtui",
       "tooltip-format-disconnected": "Error",
       "tooltip-format-ethernet": "{ifname} 🖧 ",
       "tooltip-format-wifi": "{essid} ({signalStrength}%) "
@@ -111,6 +112,11 @@
       "format-bluetooth": "{volume}%󰗾",
       "format-muted": "🔇",
       "on-click": "pavucontrol"
+    },
+    "pulseaudio/slider": {
+      "min": 0,
+      "max": 150,
+      "orientation": "horizontal"
     },
     "reload_style_on_change": true,
     "temperature": {

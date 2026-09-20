@@ -32,6 +32,38 @@ tooltip {
     background:@background;
     color: @color7;
 }
+
+#pulseaudio-slider slider {
+  all: unset;
+  min-height: 0;
+  min-width: 0;
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#pulseaudio-slider {
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* Could try to make it prettier */
+#pulseaudio-slider trough {
+  min-height: 6px;
+  min-width: 75px;
+  border-radius: 5px;
+  background: #30afe5; /* blue */
+}
+
+#pulseaudio-slider highlight {
+  min-width: 10px;
+  border-radius: 5px;
+  background: #30afe5;
+}
+
 #clock:hover, #custom-pacman:hover, #custom-notification:hover,#bluetooth:hover,#network:hover,#battery:hover, #cpu:hover,#memory:hover,#temperature:hover{
     transition: all .3s ease;
     color:@color9;
