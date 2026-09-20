@@ -26,10 +26,14 @@
     zoxide
     dysk
     nvd
-    alejandra
+    man-pages
+    man-pages-posix
     tmux
     dotter #manage dotfiles
     tree-sitter
+
+    alejandra
+    nil # language server, should do something about these
   ];
 
   nixpkgs.config.allowUnfreePredicate = pkgs:

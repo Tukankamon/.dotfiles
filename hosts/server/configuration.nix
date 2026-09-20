@@ -51,18 +51,13 @@
   '';
   networking.hostName = "ekko"; # Define your hostname.
   networking.firewall.allowedTCPPorts = [
-    22
-    3000
-    3001
-    9090
-    9100
+    22 # ssh
+    #3000 # graphana
+    #3001 # forgejo
+    #9090 #prometheus (metrics)
+    #9100 # prometheus (node exporter)
     3923 # copyparty
   ];
-  # 22 -> ssh
-  # 3000 -> graphana (metrics dashboard)
-  # 3001 -> forgejo
-  # 9090 -> prometheus (metrics)
-  # 9100 -> prometheus node exporter
 
   networking.networkmanager.enable = true;
 

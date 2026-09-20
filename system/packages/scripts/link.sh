@@ -8,7 +8,7 @@
 # Sed to normalize the names and remove the '/' at the end
 # comm -23 returns the ones in downloads/ not in media/
 valid=$(comm -23\
-  <(fd -d 1 . '/var/lib/qBittorrent/qBittorrent/downloads' | sed 's:/$::' | sort)\
+  <(fd -d 1 . '/var/lib/qBittorrent/qBittorrent/downloads' -E '*.zim' -E '*.iso' | sed 's:/$::' | sort)\
   <(find /home/aved/media -type l -printf '%l\n' | sed 's:/$::' | sort))
 
 if [[ -z $valid ]]; then
