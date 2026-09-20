@@ -10,6 +10,30 @@ in {
     HandleLidSwitchExternalPower = "ignore";
   };
 
+  # sudo smbpasswd -a aved has to be run first to set a valid pswd
+  services.samba = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      global = {
+        workgroup = "WORKGROUP";
+        "server string" = "NixOS Server";
+        "netbios name" = "myserver";
+        security = "user";
+        "map to guest" = "never";
+      };
+      dropin = {
+        path = "/home/aved/dropIn";
+        browseable = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+        "valid users" = "aved";
+        "create mask" = "0664";
+        "directory mask" = "0775";
+      };
+    };
+  };
+
   services.prometheus = {
     # Server monitoring (not a dashboard)
     enable = false;

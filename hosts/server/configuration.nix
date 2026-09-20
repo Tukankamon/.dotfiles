@@ -19,6 +19,23 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Mounting the hard drive (was not done automatically in hardwareconfig.nix)
+  # After chainging this, rebuilding requires --install-bootloader for some reason
+  fileSystems."/mnt/sda2-hard" = {
+    device = "/dev/disk/by-uuid/a3a081c4-3dc4-4ac4-a83a-a4998ca41910";
+    fsType = "ext4";
+    options = [
+      "nofail"   # System will boot even if this cant mount
+    ];
+  };
+
+  # Binds the storage on the hard drive to the old location so jellyfin and qbit work the same
+  fileSystems."/var/lib/qBittorrent/qBittorrent/downloads" = {
+    device = "/mnt/sda2-hard/qBittorrent";
+    fsType = "none";
+    options = [ "bind" ];
+  };
+
   services.openssh = {
     enable = true;
     settings = {
