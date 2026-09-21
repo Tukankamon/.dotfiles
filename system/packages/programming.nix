@@ -35,6 +35,8 @@
 
     ghc # Haskell
     haskell-language-server
+    cabal-install
+    hlint
 
     #nim-unwrapped-2_0
 
