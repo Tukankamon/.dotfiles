@@ -87,6 +87,8 @@
 in {
   imports = [./packages];
 
+  networking.firewall.allowedTCPPorts = [53317]; # Localsend
+
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
       #Doesnt install, just allows
