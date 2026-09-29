@@ -1,4 +1,4 @@
-{pkgs, config, ...}: let
+{pkgs, unstablePkgs, config, ...}: let
 
   ip = "192.168.1.65";
   #ip = "ekko"; # Defined in configuration.nix
@@ -111,18 +111,39 @@ in {
   };
 
   services.minecraft-server = {
-    enable = false;
+    enable = true;
     eula = true;
     declarative = true;
     openFirewall = true;
-    package = pkgs.minecraftServers.vanilla-1-16;
+    package = pkgs.minecraftServers.vanilla-1-21;
     serverProperties = {
+      server-port = 25565; # Default
+      level-seed = "k";
       gamemode = "survival";
       difficulty = "hard";
-      simulation-distance = 10;
+      hardcore = true;
+      simulation-distance = 20;
       motd = "Ekko minecraft";
       #online-mode = false; #I think this enables cracked
-      #server-icon = ...
+    };
+  };
+
+  # Minecraft server in Rust
+  # Stable doesnt have a builtin module for it yet
+  systemd.services.pumpkin = {
+    enable = false;
+    description = "Pumpkin Minecraft Server";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+
+    serviceConfig = {
+      ExecStart = "${unstablePkgs.pumpkin}/bin/pumpkin --port 25566";
+      Restart = "on-failure";
+
+      # Optional hardening
+      DynamicUser = true;
+      StateDirectory = "pumpkin";
+      WorkingDirectory = "/var/lib/pumpkin";
     };
   };
 
@@ -242,7 +263,7 @@ in {
               }
               {
                 title = "Minecraft";
-                url = "http://${ip}:25565";
+                url = "http://${ip}:${builtins.toJSON config.services.minecraft-server.serverProperties.server-port}";
                 icon = "si:minecraft";
               }
               {

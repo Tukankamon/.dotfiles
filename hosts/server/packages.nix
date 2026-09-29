@@ -19,6 +19,7 @@
     fzf
     ripgrep
     fd
+    bat
     eza
     parted
     htop
