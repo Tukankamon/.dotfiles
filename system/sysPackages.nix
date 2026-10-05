@@ -55,6 +55,7 @@
     tree-sitter # Needed for some neovim plugins
     tmux
     xxd # Dump the hex of a file
+    brightnessctl # Control brightness of screen
 
     # --- GUIS ---
     kooha # Gif recorder but also ss and normal recordings
