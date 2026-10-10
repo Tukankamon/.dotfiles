@@ -118,7 +118,7 @@ in {
     package = pkgs.minecraftServers.vanilla-1-21;
     serverProperties = {
       server-port = 25565; # Default
-      level-seed = "k";
+      #level-seed = "k";
       gamemode = "survival";
       difficulty = "hard";
       hardcore = true;
