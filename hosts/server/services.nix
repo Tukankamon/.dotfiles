@@ -1,5 +1,9 @@
-{pkgs, unstablePkgs, config, ...}: let
-
+{
+  pkgs,
+  unstablePkgs,
+  config,
+  ...
+}: let
   ip = "192.168.1.65";
   #ip = "ekko"; # Defined in configuration.nix
 in {
@@ -133,8 +137,8 @@ in {
   systemd.services.pumpkin = {
     enable = false;
     description = "Pumpkin Minecraft Server";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
+    wantedBy = ["multi-user.target"];
+    after = ["network.target"];
 
     serviceConfig = {
       ExecStart = "${unstablePkgs.pumpkin}/bin/pumpkin --port 25566";
@@ -157,7 +161,7 @@ in {
   services.qbittorrent = {
     enable = true;
     openFirewall = true;
-    webuiPort = 8081; 
+    webuiPort = 8081;
   };
 
   # https://wiki.nixos.org/wiki/Pi-Hole
@@ -201,22 +205,21 @@ in {
   };
 
   # Very nixy use of "let" here ;)
-  services.kiwix-serve = 
-    let
-      kiwixPath = "/var/lib/kiwix";
-    in {
-      enable = true;
-      port = 8082;
-      openFirewall = true;
-      extraArgs = [ "--verbose" "--skipInvalid" ];
-      # You have to install these in that path manually (to avoid long rebuilds)
-      library = {
-        # In /var to avoid permission issues
-        wikipedia = "${kiwixPath}/wikipedia_en_all_maxi_2026-08.zim";
-        nix = "${kiwixPath}/devdocs_en_nix_2026-07.zim";
-        bash = "${kiwixPath}/devdocs_en_bash_2026-04.zim";
-      };
+  services.kiwix-serve = let
+    kiwixPath = "/var/lib/kiwix";
+  in {
+    enable = true;
+    port = 8082;
+    openFirewall = true;
+    extraArgs = ["--verbose" "--skipInvalid"];
+    # You have to install these in that path manually (to avoid long rebuilds)
+    library = {
+      # In /var to avoid permission issues
+      wikipedia = "${kiwixPath}/wikipedia_en_all_maxi_2026-08.zim";
+      nix = "${kiwixPath}/devdocs_en_nix_2026-07.zim";
+      bash = "${kiwixPath}/devdocs_en_bash_2026-04.zim";
     };
+  };
 
   services.glance = {
     # Dashboard, maybe just move this to yaml cuz this is messy
@@ -228,68 +231,74 @@ in {
       "port" = 8080;
     };
 
-    settings.pages = [{
-      name = "Dashboard";
-      columns = [{
-        size = "small";
-        widgets = [
-          {type = "calendar";}
+    settings.pages = [
+      {
+        name = "Dashboard";
+        columns = [
           {
-            type = "weather";
-            location = "Seville";
-            unit = "metric";
-          }];
-        }
-        {
-          size = "full";
-          widgets = [{
-            type = "monitor";
-            title = "Ekko server";
-            sites = [
+            size = "small";
+            widgets = [
+              {type = "calendar";}
               {
-                title = "Git";
-                url = "http://${ip}";
-                icon = "si:git"; #Todo customize this
-              }
-              {
-                title = "Jellyfin";
-                url = "http://${ip}:8096";
-                icon = "si:jellyfin";
-              }
-              {
-                title = "qBittorrent";
-                url = "http://${ip}:${builtins.toJSON config.services.qbittorrent.webuiPort}";
-                icon = "si:qbittorrent";
-              }
-              {
-                title = "Minecraft";
-                url = "http://${ip}:${builtins.toJSON config.services.minecraft-server.serverProperties.server-port}";
-                icon = "si:minecraft";
-              }
-              {
-                title = "Grafana";
-                url = "http://${ip}:3000";
-                icon = "si:grafana";
-              }
-              {
-                title = "PiHole";
-                url = "http://${ip}:80";
-                icon = "si:raspberrypi";
-              }
-              {
-                title = "Copyparty";
-                url = "http://${ip}:3923";
-                icon = "si:files";
-              }
-              {
-                title = "Kiwix";
-                url = "http://${ip}:${builtins.toJSON config.services.kiwix-serve.port}";
-                icon = "si:wikipedia";
+                type = "weather";
+                location = "Seville";
+                unit = "metric";
               }
             ];
-          }];
-        }
-      ];
-    }];
+          }
+          {
+            size = "full";
+            widgets = [
+              {
+                type = "monitor";
+                title = "Ekko server";
+                sites = [
+                  {
+                    title = "Git";
+                    url = "http://${ip}";
+                    icon = "si:git"; #Todo customize this
+                  }
+                  {
+                    title = "Jellyfin";
+                    url = "http://${ip}:8096";
+                    icon = "si:jellyfin";
+                  }
+                  {
+                    title = "qBittorrent";
+                    url = "http://${ip}:${builtins.toJSON config.services.qbittorrent.webuiPort}";
+                    icon = "si:qbittorrent";
+                  }
+                  {
+                    title = "Minecraft";
+                    url = "http://${ip}:${builtins.toJSON config.services.minecraft-server.serverProperties.server-port}";
+                    icon = "si:minecraft";
+                  }
+                  {
+                    title = "Grafana";
+                    url = "http://${ip}:3000";
+                    icon = "si:grafana";
+                  }
+                  {
+                    title = "PiHole";
+                    url = "http://${ip}:80";
+                    icon = "si:raspberrypi";
+                  }
+                  {
+                    title = "Copyparty";
+                    url = "http://${ip}:3923";
+                    icon = "si:files";
+                  }
+                  {
+                    title = "Kiwix";
+                    url = "http://${ip}:${builtins.toJSON config.services.kiwix-serve.port}";
+                    icon = "si:wikipedia";
+                  }
+                ];
+              }
+            ];
+          }
+        ];
+      }
+    ];
   };
 }

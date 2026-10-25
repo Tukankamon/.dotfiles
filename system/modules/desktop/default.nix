@@ -19,7 +19,8 @@
     };
   };
 
-  imports = [ # Cant use recImport here
+  imports = [
+    # Cant use recImport here
     ./gnome.nix
     ./niri.nix
     ./hyprland.nix
