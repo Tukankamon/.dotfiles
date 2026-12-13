@@ -5,7 +5,7 @@
     nixpkgs.url = "nixpkgs/nixos-unstable";
 
     # Latest stable release of nixpkgs
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -43,7 +43,7 @@
     machines = {
       yamask = {
         #PC
-        branch = "unstable";
+        branch = "stable";
         nixosConfig = ./hosts/pc/configuration.nix;
         homeConfig = ./hosts/pc/home.nix;
         extraNixosModules = [lanzaboote.nixosModules.lanzaboote];
@@ -51,7 +51,7 @@
       };
       dwebble = {
         # Laptop
-        branch = "unstable";
+        branch = "stable";
         nixosConfig = ./hosts/laptop/configuration.nix;
         homeConfig = ./hosts/laptop/home.nix;
         extraNixosModules = [];

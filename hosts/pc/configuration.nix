@@ -17,7 +17,7 @@
     autofirma.enable = false;
     gaming.enable = true;
     amd.enable = true;
-    music.ardour.enable = true;
+    music.ardour.enable = false;
   };
 
   environment.systemPackages = with pkgs; [
