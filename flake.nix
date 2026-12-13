@@ -32,7 +32,6 @@
     nixpkgs,
     home-manager,
     nixpkgs-stable,
-    lanzaboote,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -46,7 +45,7 @@
         branch = "stable";
         nixosConfig = ./hosts/pc/configuration.nix;
         homeConfig = ./hosts/pc/home.nix;
-        extraNixosModules = [lanzaboote.nixosModules.lanzaboote];
+        extraNixosModules = [];
         extraHomeModules = [];
       };
       dwebble = {

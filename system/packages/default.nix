@@ -18,7 +18,7 @@
     #(callPackage ./gulag/rust-lib.nix { }) #Just the library
 
     # Number basis calculation in terminal
-    (pkgs.stdenv.mkDerivation (finalAttrs: {
+    (pkgs.stdenv.mkDerivation (_: {
       pname = "con";
       version = "0.0.1";
       src = pkgs.fetchFromGitHub {

@@ -1,3 +1,1 @@
-Screen brightness on laptop
-
 Lightweight image viewers (not browser) check out feh and qimgv (or even zathura)

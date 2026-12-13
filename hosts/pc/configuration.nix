@@ -3,7 +3,6 @@
   pkgs,
   stablePkgs,
   config,
-  lib,
   ...
 }: {
   imports = [
@@ -18,6 +17,7 @@
     gaming.enable = true;
     amd.enable = true;
     music.ardour.enable = false;
+    boot.secureBoot = true;
   };
 
   environment.systemPackages = with pkgs; [
@@ -33,22 +33,6 @@
     libreoffice
     #inputs.zen-browser.packages."x86_64-linux".default
   ];
-
-  # Todo, either add this to the boot module or create a double boot one
-  boot = {
-    # From https://nix-community.github.io/lanzaboote/getting-started/prepare-your-system.html:
-    # Lanzaboote currently replaces the systemd-boot module.
-    # This setting is usually set to true in configuration.nix
-    # generated at installation time. So we force it to false
-    # for now.
-    loader.grub.enable = lib.mkForce false; # Claude recommendation
-    loader.systemd-boot.enable = lib.mkForce false;
-    loader.efi.canTouchEfiVariables = lib.mkForce true;
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-    };
-  };
 
   home-manager = {
     extraSpecialArgs = {

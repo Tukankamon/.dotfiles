@@ -2,7 +2,7 @@
   cursorColor = "cyan";
 in {
   nixpkgs.overlays = [
-    (final: prev: {
+    (final: _: {
       # From https://github.com/Tukankamon/Future-cursors
       # For the most up to date version import its flake in the github repo
       future = final.stdenvNoCC.mkDerivation {
@@ -24,11 +24,19 @@ in {
         '';
       };
 
-      bsol-grub = final.fetchFromGitHub {
-        #TODO put the bsol pkg in boot.nix here
+      bsol-grub = pkgs.stdenv.mkDerivation {
+        pname = "bsol";
+        version = "1.0";
+        src = pkgs.fetchFromGitHub {
+          # Windows blue screen theme, default font is ugly af. Too cumbersome to change
+          owner = "harishnkr";
+          repo = "bsol";
+          rev = "afcc66069d104e4c02bc962e6bebd9c453c0f163";
+          hash = "sha256-cj8yfdnR0n814piUZowUKEB2n9CWlsC97DScqxn7Cto=";
+        };
+        installPhase = "cp -r bsol \$out";
       };
-    })
-  ];
+    })];
 
   environment.variables = {
     # Must also be set in the config file of the DE

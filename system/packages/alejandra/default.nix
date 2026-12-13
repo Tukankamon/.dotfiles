@@ -1,4 +1,4 @@
-final: prev: let
+_: prev: let
   config = ./alejandra.toml;
 in {
   alejandra-unwrapped = prev.alejandra;

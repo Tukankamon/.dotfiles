@@ -1,6 +1,7 @@
 {
   pkgs,
   stablePkgs,
+  unstablePkgs,
   lib,
   ...
 }: let
@@ -8,7 +9,9 @@
     #kicad # Very often will try to build from source on unstable
   ];
 
-  unstable = with pkgs; [
+  unstable = with unstablePkgs; [ ];
+
+  either = with pkgs; [
     #Unfree
     obsidian
     #spotify
@@ -42,13 +45,13 @@
     #libwacom # Wacom specifically
     hyperfine # command benchmark
     btop # Task manager for the terminal
-    universal-android-debloater
+    #universal-android-debloater
     zoxide # better cd
     eza # ls improved
     dysk # See disk usage
     exiftool # Metadata image scanner
     tokei # Count lines of code per language
-    nvd # Check the pkg difference between generations
+    #nvd # Check the pkg difference between generations
     caligula # Burning flash drives
     bluetui #Bluetooth TUI
     dotter # Dotfiles manager in combination with home manager, better than stow
@@ -99,5 +102,5 @@ in {
       "steam"
     ];
 
-  environment.systemPackages = stable ++ unstable;
+  environment.systemPackages = stable ++ unstable ++ either;
 }
